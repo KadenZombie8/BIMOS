@@ -6,7 +6,7 @@ namespace KadenZombie8.BIMOS.Rig
 {
     public class GrabHandler : MonoBehaviour
     {
-        public event Action
+        public event Action<Grip>
             OnGrab,
             OnRelease;
 
@@ -91,7 +91,7 @@ namespace KadenZombie8.BIMOS.Rig
                 return;
 
             _chosenGrab.Grab(_hand);
-            OnGrab?.Invoke();
+            OnGrab?.Invoke(_chosenGrab);
         }
 
         public void AttemptRelease()
@@ -99,7 +99,7 @@ namespace KadenZombie8.BIMOS.Rig
             if (!_hand.CurrentGrip)
                 return;
 
-            OnRelease?.Invoke();
+            OnRelease?.Invoke(_hand.CurrentGrip);
             _hand.SendHapticImpulse(0.1f, _grabHapticDuration);
             _hand.CurrentGrip.Release(_hand);
         }

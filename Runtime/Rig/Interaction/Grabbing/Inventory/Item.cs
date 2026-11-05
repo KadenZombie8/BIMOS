@@ -1,3 +1,4 @@
+using KadenZombie8.BIMOS.Core;
 using KadenZombie8.BIMOS.ImpactProperties;
 using KadenZombie8.BIMOS.Rig.Grips;
 using KadenZombie8.BIMOS.Sockets;
@@ -12,10 +13,11 @@ namespace KadenZombie8.BIMOS.Rig
     /// Keeps track of an assembly of rigidbodies
     /// </summary>
     [DefaultExecutionOrder(-1)]
-    public class Item : MonoBehaviour
+    public class Item : MonoBehaviour, ICollisionSender
     {
         public event Action<GameObject> OnGameObjectAdded;
         public event Action<GameObject> OnGameObjectRemoved;
+        public event Action<Collision> OnCollision;
 
         public readonly HashSet<GameObject> GameObjects = new();
 
@@ -25,6 +27,7 @@ namespace KadenZombie8.BIMOS.Rig
         private readonly HashSet<Grip> _grips = new();
         private readonly HashSet<Socket> _sockets = new();
         private readonly HashSet<Hand> _hands = new();
+        private readonly Dictionary<GameObject, CollisionSender> _collisionSenders = new();
 
         private void Awake()
         {
@@ -46,10 +49,10 @@ namespace KadenZombie8.BIMOS.Rig
                     AddCollider(collider);
 
                 foreach (var rigidbody in gameObject.GetComponentsInChildren<Rigidbody>())
-                    _rigidbodies.Add(rigidbody);
+                    AddRigidbody(rigidbody);
 
                 foreach (var articulationBody in gameObject.GetComponentsInChildren<ArticulationBody>())
-                    _articulationBodies.Add(articulationBody);
+                    AddArticulationBody(articulationBody);
             }
 
             OnGameObjectAdded += GameObjectAdded;
@@ -95,10 +98,10 @@ namespace KadenZombie8.BIMOS.Rig
                 AddCollider(collider);
 
             foreach (var rigidbody in gameObject.GetComponentsInChildren<Rigidbody>())
-                _rigidbodies.Add(rigidbody);
+                AddRigidbody(rigidbody);
 
             foreach (var articulationBody in gameObject.GetComponentsInChildren<ArticulationBody>())
-                _articulationBodies.Add(articulationBody);
+                AddArticulationBody(articulationBody);
         }
 
         private void GameObjectRemoved(GameObject gameObject)
@@ -107,10 +110,10 @@ namespace KadenZombie8.BIMOS.Rig
                 RemoveCollider(collider);
 
             foreach (var rigidbody in gameObject.GetComponentsInChildren<Rigidbody>())
-                _rigidbodies.Remove(rigidbody);
+                RemoveRigidbody(rigidbody);
 
             foreach (var articulationBody in gameObject.GetComponentsInChildren<ArticulationBody>())
-                _articulationBodies.Remove(articulationBody);
+                RemoveArticulationBody(articulationBody);
         }
 
         private void AddCollider(Collider collider)
@@ -125,6 +128,50 @@ namespace KadenZombie8.BIMOS.Rig
             if (!_colliders.Remove(collider)) return;
             foreach (var hand in _hands)
                 IgnoreArmCollision(hand, collider, false);
+        }
+
+        private void AddRigidbody(Rigidbody rigidbody)
+        {
+            _rigidbodies.Add(rigidbody);
+            AddCollisionSender(rigidbody.gameObject);
+        }
+
+        private void RemoveRigidbody(Rigidbody rigidbody)
+        {
+            _rigidbodies.Remove(rigidbody);
+            RemoveCollisionSender(rigidbody.gameObject);
+        }
+
+        private void AddArticulationBody(ArticulationBody articulationBody)
+        {
+            _articulationBodies.Add(articulationBody);
+            AddCollisionSender(articulationBody.gameObject);
+        }
+
+        private void RemoveArticulationBody(ArticulationBody articulationBody)
+        {
+            _articulationBodies.Remove(articulationBody);
+            RemoveCollisionSender(articulationBody.gameObject);
+        }
+
+        private void AddCollisionSender(GameObject gameObject)
+        {
+            gameObject.TryGetComponent<CollisionSender>(out var collisionSender);
+            if (!collisionSender)
+                collisionSender = gameObject.gameObject.AddComponent<CollisionSender>();
+
+            collisionSender.OnCollision += SendCollision;
+            _collisionSenders[gameObject] = collisionSender;
+        }
+
+        private void RemoveCollisionSender(GameObject gameObject)
+        {
+            var collisionSender = _collisionSenders[gameObject];
+
+            if (collisionSender != null)
+                collisionSender.OnCollision -= SendCollision;
+
+            _collisionSenders.Remove(gameObject);
         }
 
         private void OnGrab(Hand hand)
@@ -147,12 +194,6 @@ namespace KadenZombie8.BIMOS.Rig
             Physics.IgnoreCollision(collider, hand.ArmColliders.UpperArm, ignore);
             Physics.IgnoreCollision(collider, hand.ArmColliders.LowerArm, ignore);
             Physics.IgnoreCollision(collider, hand.ArmColliders.Hand, ignore);
-        }
-
-        public void SendHapticImpulse(float amplitude, float duration)
-        {
-            foreach (var hand in _hands)
-                hand.SendHapticImpulse(amplitude, duration);
         }
 
         private void OnSocketAttach(Plug plug)
@@ -178,35 +219,7 @@ namespace KadenZombie8.BIMOS.Rig
 
             return rigidbody.gameObject;
         }
-    }
 
-    public class CollisionHandler : MonoBehaviour
-    {
-        public Item Item;
-
-        private (float min, float max) _impulseRange = (0f, 1f);
-
-        private readonly float _collisionHapticDuration = 0.1f;
-
-        private void OnCollisionEnter(Collision collision)
-        {
-            var rigidbody = collision.thisRigidbody;
-            var articulationBody = collision.thisArticulationBody;
-
-            float mass;
-
-            if (rigidbody)
-                mass = rigidbody.mass;
-            else if (articulationBody)
-                mass = articulationBody.mass;
-            else
-                return;
-
-            var deltaVelocity = collision.impulse.magnitude / mass;
-
-            if (deltaVelocity < _impulseRange.min) return;
-            var impulsePercent = Mathf.InverseLerp(_impulseRange.min, _impulseRange.max, deltaVelocity);
-            Item.SendHapticImpulse(impulsePercent, _collisionHapticDuration);
-        }
+        public void SendCollision(Collision collision) => OnCollision?.Invoke(collision);
     }
 }

@@ -1,4 +1,5 @@
 using KadenZombie8.BIMOS.Audio;
+using KadenZombie8.BIMOS.Rig.Grips;
 using UnityEngine;
 using UnityEngine.Audio;
 
@@ -32,8 +33,8 @@ namespace KadenZombie8.BIMOS.Rig
             _grabHandler.OnRelease -= Released;
         }
 
-        private void Grabbed() => Play(_grabSound);
+        private void Grabbed(Grip grip) => Play(_grabSound);
 
-        private void Released() => Play(_releaseSound);
+        private void Released(Grip grip) => Play(_releaseSound);
     }
 }

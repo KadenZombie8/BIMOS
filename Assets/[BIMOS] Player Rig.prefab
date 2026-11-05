@@ -4853,7 +4853,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Rig: {fileID: 6671873013947755651}
   HandAnimator: {fileID: 130031883402245643}
-  CurrentGrab: {fileID: 0}
+  CurrentGrip: {fileID: 0}
   HandInputReader: {fileID: 4166488413971264423}
   PalmTransform: {fileID: 5949157817692562273}
   PhysicsArm: {fileID: 6549317280390772655}
@@ -4865,7 +4865,7 @@ MonoBehaviour:
     UpperArm: {fileID: 7914421213196651011}
     LowerArm: {fileID: 4000170418315679276}
     Hand: {fileID: 437063675725158744}
-  GrabJoint: {fileID: 0}
+  GripJoint: {fileID: 0}
   VRHaptics: 1
   GamepadHaptics: 1
 --- !u!114 &3685421060059991317
@@ -5008,6 +5008,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: kadenzombie8.bimos::KadenZombie8.BIMOS.HandCollisionHaptics
   _hand: {fileID: 1714243675603914674}
+  _upperArmCollisionSender: {fileID: 622650935702676509}
+  _lowerArmCollisionSender: {fileID: 583684284799990102}
 --- !u!114 &8050519698042287081
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5342,8 +5344,8 @@ GameObject:
   - component: {fileID: 2256954725155713936}
   - component: {fileID: 8204160098910151202}
   - component: {fileID: 8837263380348010447}
-  - component: {fileID: 3426992892011235587}
   - component: {fileID: 6460742473517847436}
+  - component: {fileID: 583684284799990102}
   m_Layer: 0
   m_Name: RightLowerArm
   m_TagString: Player
@@ -5548,19 +5550,6 @@ MonoBehaviour:
   _impulseRange:
     Minimum: 0.2
     Maximum: 20
---- !u!114 &3426992892011235587
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3414075759266772195}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 47ee9a2cb31b4b64996577c31620ca38, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: kadenzombie8.bimos::KadenZombie8.BIMOS.HandCollisionHaptics
-  _hand: {fileID: 1714243675603914674}
 --- !u!114 &6460742473517847436
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5574,6 +5563,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: kadenzombie8.bimos::KadenZombie8.BIMOS.HandWallSlipping
   _maxSlopeAngle: 50
+--- !u!114 &583684284799990102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3414075759266772195}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fa75ce3fe394f445a4d78653081ce53, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: kadenzombie8.bimos::KadenZombie8.BIMOS.Core.CollisionSender
 --- !u!1 &3416221955964241513
 GameObject:
   m_ObjectHideFlags: 0
@@ -6514,7 +6515,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Rig: {fileID: 6671873013947755651}
   HandAnimator: {fileID: 7693680956307982394}
-  CurrentGrab: {fileID: 0}
+  CurrentGrip: {fileID: 0}
   HandInputReader: {fileID: 2670558484249623212}
   PalmTransform: {fileID: 5836866895375934951}
   PhysicsArm: {fileID: 5839016542486597819}
@@ -6526,7 +6527,7 @@ MonoBehaviour:
     UpperArm: {fileID: 3743446252171197821}
     LowerArm: {fileID: 6891862437502569283}
     Hand: {fileID: 1686830156072627729}
-  GrabJoint: {fileID: 0}
+  GripJoint: {fileID: 0}
   VRHaptics: 1
   GamepadHaptics: 1
 --- !u!114 &2531710907283994335
@@ -6669,6 +6670,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: kadenzombie8.bimos::KadenZombie8.BIMOS.HandCollisionHaptics
   _hand: {fileID: 1354081709754906145}
+  _upperArmCollisionSender: {fileID: 1075858594557363933}
+  _lowerArmCollisionSender: {fileID: 6115815775451806533}
 --- !u!114 &8908107651780780551
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10617,8 +10620,8 @@ GameObject:
   - component: {fileID: 8793667267893373276}
   - component: {fileID: 5723819118421781527}
   - component: {fileID: 3542233868775152863}
-  - component: {fileID: 2379841722853431490}
   - component: {fileID: 3943738470403877870}
+  - component: {fileID: 622650935702676509}
   m_Layer: 0
   m_Name: RightUpperArm
   m_TagString: Player
@@ -10823,19 +10826,6 @@ MonoBehaviour:
   _impulseRange:
     Minimum: 0.2
     Maximum: 20
---- !u!114 &2379841722853431490
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5702515257392583237}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 47ee9a2cb31b4b64996577c31620ca38, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: kadenzombie8.bimos::KadenZombie8.BIMOS.HandCollisionHaptics
-  _hand: {fileID: 1714243675603914674}
 --- !u!114 &3943738470403877870
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10849,6 +10839,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: kadenzombie8.bimos::KadenZombie8.BIMOS.HandWallSlipping
   _maxSlopeAngle: 50
+--- !u!114 &622650935702676509
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5702515257392583237}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fa75ce3fe394f445a4d78653081ce53, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: kadenzombie8.bimos::KadenZombie8.BIMOS.Core.CollisionSender
 --- !u!1 &5742172732908693120
 GameObject:
   m_ObjectHideFlags: 0
@@ -13693,8 +13695,8 @@ GameObject:
   - component: {fileID: 8729865808058354501}
   - component: {fileID: 5375548969735380032}
   - component: {fileID: 5878589926678537392}
-  - component: {fileID: 2554446929856943274}
   - component: {fileID: 8705968551457664280}
+  - component: {fileID: 1075858594557363933}
   m_Layer: 0
   m_Name: LeftUpperArm
   m_TagString: Player
@@ -13899,19 +13901,6 @@ MonoBehaviour:
   _impulseRange:
     Minimum: 0.2
     Maximum: 20
---- !u!114 &2554446929856943274
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7906118486764421668}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 47ee9a2cb31b4b64996577c31620ca38, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: kadenzombie8.bimos::KadenZombie8.BIMOS.HandCollisionHaptics
-  _hand: {fileID: 1354081709754906145}
 --- !u!114 &8705968551457664280
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13925,6 +13914,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: kadenzombie8.bimos::KadenZombie8.BIMOS.HandWallSlipping
   _maxSlopeAngle: 50
+--- !u!114 &1075858594557363933
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7906118486764421668}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fa75ce3fe394f445a4d78653081ce53, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: kadenzombie8.bimos::KadenZombie8.BIMOS.Core.CollisionSender
 --- !u!1 &7906523032491473023
 GameObject:
   m_ObjectHideFlags: 0
@@ -13970,8 +13971,8 @@ GameObject:
   - component: {fileID: 6323291587469408274}
   - component: {fileID: 4401533993530946275}
   - component: {fileID: 1650467558194863449}
-  - component: {fileID: 3787111528596109079}
   - component: {fileID: 4185930345273274575}
+  - component: {fileID: 6115815775451806533}
   m_Layer: 0
   m_Name: LeftLowerArm
   m_TagString: Player
@@ -14176,19 +14177,6 @@ MonoBehaviour:
   _impulseRange:
     Minimum: 0.2
     Maximum: 20
---- !u!114 &3787111528596109079
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7912132058736103140}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 47ee9a2cb31b4b64996577c31620ca38, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: kadenzombie8.bimos::KadenZombie8.BIMOS.HandCollisionHaptics
-  _hand: {fileID: 1354081709754906145}
 --- !u!114 &4185930345273274575
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14202,6 +14190,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: kadenzombie8.bimos::KadenZombie8.BIMOS.HandWallSlipping
   _maxSlopeAngle: 50
+--- !u!114 &6115815775451806533
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7912132058736103140}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fa75ce3fe394f445a4d78653081ce53, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: kadenzombie8.bimos::KadenZombie8.BIMOS.Core.CollisionSender
 --- !u!1 &7969045592605931798
 GameObject:
   m_ObjectHideFlags: 0
