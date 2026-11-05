@@ -1132,7 +1132,6 @@ GameObject:
   m_Component:
   - component: {fileID: 6046951668674231830}
   - component: {fileID: 5263773957575744105}
-  - component: {fileID: 2023604004911000644}
   m_Layer: 0
   m_Name: LeftGrabbable
   m_TagString: Untagged
@@ -1169,7 +1168,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: kadenzombie8.bimos::KadenZombie8.BIMOS.Rig.SnapGrabbable
   OnGrab:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5156452795378687129}
+        m_TargetAssemblyTypeName: KadenZombie8.BIMOS.Rig.AmmoPouch, kadenzombie8.bimos
+        m_MethodName: RetrieveItem
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 5263773957575744105}
+          m_ObjectArgumentAssemblyTypeName: KadenZombie8.BIMOS.Rig.Grips.TargetGrip, kadenzombie8.bimos
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   OnRelease:
     m_PersistentCalls:
       m_Calls: []
@@ -1179,54 +1190,6 @@ MonoBehaviour:
   Collider: {fileID: 0}
   _maxRotationDifference: 1
   Handedness: 0
---- !u!114 &2023604004911000644
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1562381047833046752}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9532871a25b1daf44ab4f9c28824507b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: kadenzombie8.bimos::KadenZombie8.BIMOS.Rig.Interactable
-  TriggerDownEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 5156452795378687129}
-        m_TargetAssemblyTypeName: KadenZombie8.BIMOS.Guns.AmmoPouch, kadenzombie8.bimos
-        m_MethodName: RetrieveItem
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 5263773957575744105}
-          m_ObjectArgumentAssemblyTypeName: KadenZombie8.BIMOS.Rig.SnapGrabbable, kadenzombie8.bimos
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  TriggerUpEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  PrimaryDownEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  PrimaryUpEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  SecondaryDownEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  SecondaryUpEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  OnTick:
-    m_PersistentCalls:
-      m_Calls: []
-  OnPhysicsTick:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &1604877459582065713
 GameObject:
   m_ObjectHideFlags: 0
@@ -8495,7 +8458,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8375993427664688783}
   - component: {fileID: 8962602863746391865}
-  - component: {fileID: 912001624019823121}
   m_Layer: 0
   m_Name: LeftGrabbable
   m_TagString: Untagged
@@ -8532,7 +8494,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: kadenzombie8.bimos::KadenZombie8.BIMOS.Rig.SnapGrabbable
   OnGrab:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7918404704073734448}
+        m_TargetAssemblyTypeName: KadenZombie8.BIMOS.Rig.ItemSlot, kadenzombie8.bimos
+        m_MethodName: RetrieveItem
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8962602863746391865}
+          m_ObjectArgumentAssemblyTypeName: KadenZombie8.BIMOS.Rig.Grips.TargetGrip, kadenzombie8.bimos
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   OnRelease:
     m_PersistentCalls:
       m_Calls: []
@@ -8542,54 +8516,6 @@ MonoBehaviour:
   Collider: {fileID: 0}
   _maxRotationDifference: 1
   Handedness: 0
---- !u!114 &912001624019823121
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4983015220969113202}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9532871a25b1daf44ab4f9c28824507b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: kadenzombie8.bimos::KadenZombie8.BIMOS.Rig.Interactable
-  TriggerDownEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 7918404704073734448}
-        m_TargetAssemblyTypeName: KadenZombie8.BIMOS.Rig.ItemSlot, kadenzombie8.bimos
-        m_MethodName: RetrieveItem
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 8962602863746391865}
-          m_ObjectArgumentAssemblyTypeName: KadenZombie8.BIMOS.Rig.SnapGrabbable, kadenzombie8.bimos
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  TriggerUpEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  PrimaryDownEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  PrimaryUpEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  SecondaryDownEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  SecondaryUpEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  OnTick:
-    m_PersistentCalls:
-      m_Calls: []
-  OnPhysicsTick:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &5034055350515917922
 GameObject:
   m_ObjectHideFlags: 0
@@ -11145,7 +11071,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1009082728060719062}
   - component: {fileID: 469394393600309552}
-  - component: {fileID: 4884480099664690005}
   m_Layer: 0
   m_Name: RightGrabbable
   m_TagString: Untagged
@@ -11182,7 +11107,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: kadenzombie8.bimos::KadenZombie8.BIMOS.Rig.SnapGrabbable
   OnGrab:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 7918404704073734448}
+        m_TargetAssemblyTypeName: KadenZombie8.BIMOS.Rig.ItemSlot, kadenzombie8.bimos
+        m_MethodName: RetrieveItem
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 469394393600309552}
+          m_ObjectArgumentAssemblyTypeName: KadenZombie8.BIMOS.Rig.Grips.TargetGrip, kadenzombie8.bimos
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   OnRelease:
     m_PersistentCalls:
       m_Calls: []
@@ -11192,54 +11129,6 @@ MonoBehaviour:
   Collider: {fileID: 0}
   _maxRotationDifference: 1
   Handedness: 1
---- !u!114 &4884480099664690005
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5920252807486755492}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9532871a25b1daf44ab4f9c28824507b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: kadenzombie8.bimos::KadenZombie8.BIMOS.Rig.Interactable
-  TriggerDownEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 7918404704073734448}
-        m_TargetAssemblyTypeName: KadenZombie8.BIMOS.Rig.ItemSlot, kadenzombie8.bimos
-        m_MethodName: RetrieveItem
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 469394393600309552}
-          m_ObjectArgumentAssemblyTypeName: KadenZombie8.BIMOS.Rig.SnapGrabbable, kadenzombie8.bimos
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  TriggerUpEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  PrimaryDownEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  PrimaryUpEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  SecondaryDownEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  SecondaryUpEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  OnTick:
-    m_PersistentCalls:
-      m_Calls: []
-  OnPhysicsTick:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &6061717262385023514
 GameObject:
   m_ObjectHideFlags: 0
@@ -11381,7 +11270,7 @@ MonoBehaviour:
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 5475579485443638215}
-          m_ObjectArgumentAssemblyTypeName: KadenZombie8.BIMOS.Rig.SnapGrabbable, kadenzombie8.bimos
+          m_ObjectArgumentAssemblyTypeName: KadenZombie8.BIMOS.Rig.Grips.TargetGrip, kadenzombie8.bimos
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -11486,7 +11375,7 @@ MonoBehaviour:
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 5087439410090881274}
-          m_ObjectArgumentAssemblyTypeName: KadenZombie8.BIMOS.Rig.SnapGrabbable, kadenzombie8.bimos
+          m_ObjectArgumentAssemblyTypeName: KadenZombie8.BIMOS.Rig.Grips.TargetGrip, kadenzombie8.bimos
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -14828,7 +14717,7 @@ MonoBehaviour:
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 50590591007697354}
-          m_ObjectArgumentAssemblyTypeName: KadenZombie8.BIMOS.Rig.SnapGrabbable, kadenzombie8.bimos
+          m_ObjectArgumentAssemblyTypeName: KadenZombie8.BIMOS.Rig.Grips.TargetGrip, kadenzombie8.bimos
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -15260,7 +15149,7 @@ MonoBehaviour:
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 3692154500885044994}
-          m_ObjectArgumentAssemblyTypeName: KadenZombie8.BIMOS.Rig.SnapGrabbable, kadenzombie8.bimos
+          m_ObjectArgumentAssemblyTypeName: KadenZombie8.BIMOS.Rig.Grips.TargetGrip, kadenzombie8.bimos
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
@@ -16051,7 +15940,6 @@ GameObject:
   m_Component:
   - component: {fileID: 4668731612315278508}
   - component: {fileID: 8588423195748023584}
-  - component: {fileID: 3946081370429928273}
   m_Layer: 0
   m_Name: RightGrabbable
   m_TagString: Untagged
@@ -16088,7 +15976,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: kadenzombie8.bimos::KadenZombie8.BIMOS.Rig.SnapGrabbable
   OnGrab:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 5156452795378687129}
+        m_TargetAssemblyTypeName: KadenZombie8.BIMOS.Rig.AmmoPouch, kadenzombie8.bimos
+        m_MethodName: RetrieveItem
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8588423195748023584}
+          m_ObjectArgumentAssemblyTypeName: KadenZombie8.BIMOS.Rig.Grips.TargetGrip, kadenzombie8.bimos
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   OnRelease:
     m_PersistentCalls:
       m_Calls: []
@@ -16098,54 +15998,6 @@ MonoBehaviour:
   Collider: {fileID: 0}
   _maxRotationDifference: 1
   Handedness: 1
---- !u!114 &3946081370429928273
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9042009233921536921}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9532871a25b1daf44ab4f9c28824507b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: kadenzombie8.bimos::KadenZombie8.BIMOS.Rig.Interactable
-  TriggerDownEvent:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 5156452795378687129}
-        m_TargetAssemblyTypeName: KadenZombie8.BIMOS.Guns.AmmoPouch, kadenzombie8.bimos
-        m_MethodName: RetrieveItem
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 8588423195748023584}
-          m_ObjectArgumentAssemblyTypeName: KadenZombie8.BIMOS.Rig.SnapGrabbable, kadenzombie8.bimos
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  TriggerUpEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  PrimaryDownEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  PrimaryUpEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  SecondaryDownEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  SecondaryUpEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  OnTick:
-    m_PersistentCalls:
-      m_Calls: []
-  OnPhysicsTick:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &9084283633342259791
 GameObject:
   m_ObjectHideFlags: 0

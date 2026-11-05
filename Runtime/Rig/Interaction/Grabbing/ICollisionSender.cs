@@ -1,10 +1,9 @@
-using System;
-using UnityEngine;
-
-namespace KadenZombie8.BIMOS
+namespace KadenZombie8.BIMOS.Core
 {
     public interface ICollisionSender
     {
-        public event Action<Collision> OnCollision;
+        public void Subscribe(ICollisionReceiver receiver);
+
+        public void Unsubscribe(ICollisionReceiver receiver);
     }
 }
