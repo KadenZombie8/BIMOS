@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace KadenZombie8.BIMOS.Rig
 {
-    public class HandCollisionHaptics : MonoBehaviour, ICollisionReceiver
+    public class HandCollisionHaptics : MonoBehaviour
     {
         [SerializeField]
         private Hand _hand;
@@ -27,8 +27,8 @@ namespace KadenZombie8.BIMOS.Rig
             _hand.GrabHandler.OnGrab += Grabbed;
             _hand.GrabHandler.OnRelease += Released;
 
-            _upperArmCollisionSender.Subscribe(this);
-            _lowerArmCollisionSender.Subscribe(this);
+            _upperArmCollisionSender.OnCollision += CollisionToHaptics;
+            _lowerArmCollisionSender.OnCollision += CollisionToHaptics;
         }
 
         private void OnDisable()
@@ -36,8 +36,8 @@ namespace KadenZombie8.BIMOS.Rig
             _hand.GrabHandler.OnGrab -= Grabbed;
             _hand.GrabHandler.OnRelease -= Released;
 
-            _upperArmCollisionSender.Unsubscribe(this);
-            _lowerArmCollisionSender.Unsubscribe(this);
+            _upperArmCollisionSender.OnCollision -= CollisionToHaptics;
+            _lowerArmCollisionSender.OnCollision -= CollisionToHaptics;
         }
 
         private void OnCollisionEnter(Collision collision) => CollisionToHaptics(collision);
@@ -88,14 +88,15 @@ namespace KadenZombie8.BIMOS.Rig
 
         private void Subscribe(ICollisionSender sender)
         {
+            print("Subscribing to " + sender);
             _collisionSender = sender;
-            sender.Subscribe(this);
+            sender.OnCollision += CollisionToHaptics;
         }
 
         private void Unsubscribe()
         {
             if (_collisionSender == null) return;
-            _collisionSender.Unsubscribe(this);
+            _collisionSender.OnCollision -= CollisionToHaptics;
             _collisionSender = null;
         }
 
@@ -104,7 +105,5 @@ namespace KadenZombie8.BIMOS.Rig
             var handler = prop.gameObject.AddComponent<CollisionSender>();
             Subscribe(handler);
         }
-
-        public void ReceiveCollision(Collision collision) => CollisionToHaptics(collision);
     }
 }

@@ -1,4 +1,5 @@
 using KadenZombie8.BIMOS.Core;
+using KadenZombie8.BIMOS.ImpactProperties;
 using KadenZombie8.BIMOS.Rig.Grips;
 using KadenZombie8.BIMOS.Sockets;
 using System;
@@ -12,7 +13,7 @@ namespace KadenZombie8.BIMOS.Rig
     /// Keeps track of an assembly of rigidbodies
     /// </summary>
     [DefaultExecutionOrder(-1)]
-    public class Item : MonoBehaviour, ICollisionSender, ICollisionReceiver
+    public class Item : MonoBehaviour, ICollisionSender
     {
         public event Action<GameObject> OnGameObjectAdded;
         public event Action<GameObject> OnGameObjectRemoved;
@@ -27,8 +28,6 @@ namespace KadenZombie8.BIMOS.Rig
         private readonly HashSet<Socket> _sockets = new();
         private readonly HashSet<Hand> _hands = new();
         private readonly Dictionary<GameObject, CollisionSender> _collisionSenders = new();
-
-        private readonly HashSet<ICollisionReceiver> _receivers = new();
 
         private void Awake()
         {
@@ -159,16 +158,19 @@ namespace KadenZombie8.BIMOS.Rig
         {
             gameObject.TryGetComponent<CollisionSender>(out var collisionSender);
             if (!collisionSender)
-                collisionSender = gameObject.AddComponent<CollisionSender>();
+                collisionSender = gameObject.gameObject.AddComponent<CollisionSender>();
 
-            collisionSender.Subscribe(this);
-
+            collisionSender.OnCollision += SendCollision;
             _collisionSenders[gameObject] = collisionSender;
         }
 
         private void RemoveCollisionSender(GameObject gameObject)
         {
-            _collisionSenders[gameObject].Unsubscribe(this);
+            var collisionSender = _collisionSenders[gameObject];
+
+            if (collisionSender != null)
+                collisionSender.OnCollision -= SendCollision;
+
             _collisionSenders.Remove(gameObject);
         }
 
@@ -191,6 +193,7 @@ namespace KadenZombie8.BIMOS.Rig
             if (!collider) return;
             Physics.IgnoreCollision(collider, hand.ArmColliders.UpperArm, ignore);
             Physics.IgnoreCollision(collider, hand.ArmColliders.LowerArm, ignore);
+            Physics.IgnoreCollision(collider, hand.ArmColliders.Hand, ignore);
         }
 
         private void OnSocketAttach(Plug plug)
@@ -217,22 +220,6 @@ namespace KadenZombie8.BIMOS.Rig
             return rigidbody.gameObject;
         }
 
-        public void Subscribe(ICollisionReceiver receiver)
-        {
-            _receivers.Add(receiver);
-        }
-
-        public void Unsubscribe(ICollisionReceiver receiver)
-        {
-            _receivers.Remove(receiver);
-        }
-
-        private void OnCollision(Collision collision)
-        {
-            foreach (var receiver in _receivers)
-            {
-                receiver.ReceiveCollision(collision);
-            }
-        }
+        public void SendCollision(Collision collision) => OnCollision?.Invoke(collision);
     }
 }
