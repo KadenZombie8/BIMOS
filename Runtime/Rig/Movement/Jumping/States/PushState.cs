@@ -49,7 +49,7 @@ namespace KadenZombie8.BIMOS.Rig.Movement
         protected override void Update()
         {
             // Wait for player to stand up before jumping
-            if (_pushTime > _timeToRise)
+            if (_pushTime > _timeToRise || !Jumping.LocomotionSphere.IsGrounded)
                 StateMachine.ChangeState<RiseState>();
 
             _pushTime += Time.deltaTime;
@@ -64,10 +64,6 @@ namespace KadenZombie8.BIMOS.Rig.Movement
                 = Jumping.PhysicsRig.Joints.Pelvis.yDrive
                 = Jumping.PhysicsRig.Joints.Pelvis.zDrive
                 = Jumping.PhysicsRig.JointDrives.Pelvis;
-
-            // Don't allow jumping midair
-            if (!Jumping.LocomotionSphere.IsGrounded)
-                return;
 
             // Add jump velocity
             var jumpVelocity = Jumping.PhysicsRig.Rigidbodies.LocomotionSphere.linearVelocity;
