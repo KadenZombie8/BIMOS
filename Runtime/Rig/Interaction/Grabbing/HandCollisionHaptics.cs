@@ -88,7 +88,6 @@ namespace KadenZombie8.BIMOS.Rig
 
         private void Subscribe(ICollisionSender sender)
         {
-            print("Subscribing to " + sender);
             _collisionSender = sender;
             sender.OnCollision += CollisionToHaptics;
         }
