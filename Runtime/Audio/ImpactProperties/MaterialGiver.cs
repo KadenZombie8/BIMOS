@@ -5,7 +5,7 @@ namespace KadenZombie8.BIMOS.ImpactProperties
 {
     public class MaterialGiver : MonoBehaviour
     {
-        public Material Material;
+        public CollisionMaterial Material;
     }
 
     [Serializable]
