@@ -45,15 +45,18 @@ namespace KadenZombie8.BIMOS.Rig
 
                 VirtualTurning = virtualTurning;
                 Parent = Joint.connectedBody;
-            }
 
-            public virtual void UpdateJoint()
-            {
+                PreviousPosition = Target.position;
+                PreviousRotation = Target.rotation;
+
                 var right = Joint.axis;
                 var forward = Vector3.Cross(Joint.axis, Joint.secondaryAxis).normalized;
                 var up = Vector3.Cross(forward, right).normalized;
                 WorldToJointSpace = Quaternion.LookRotation(forward, up);
+            }
 
+            public virtual void UpdateJoint()
+            {
                 Target.GetPositionAndRotation(out var currentPosition, out var currentRotation);
 
                 var parentToTarget = Parent.transform.InverseTransformPoint(currentPosition);
@@ -71,7 +74,7 @@ namespace KadenZombie8.BIMOS.Rig
             protected Vector3 CalculateVelocity(Rigidbody parent, Vector3 currentPosition, ref Vector3 previousPosition)
             {
                 var displacement = currentPosition - previousPosition;
-                var worldVelocity = displacement / Time.fixedDeltaTime - parent.linearVelocity;
+                var worldVelocity = displacement / Time.fixedDeltaTime - parent.GetPointVelocity(currentPosition);
 
                 var rotation = Quaternion.AngleAxis(VirtualTurning.FixedTurnRate, Vector3.up);
                 var localPosition = Target.position - VirtualTurning.ControllerRig.transform.position;
@@ -107,10 +110,10 @@ namespace KadenZombie8.BIMOS.Rig
         {
             public override void UpdateJoint()
             {
-                base.UpdateJoint();
-
                 var pelvisToUpperArm = Parent.transform.InverseTransformPoint(AnimationBone.position);
                 Joint.connectedAnchor = pelvisToUpperArm;
+
+                base.UpdateJoint();
             }
         }
 
