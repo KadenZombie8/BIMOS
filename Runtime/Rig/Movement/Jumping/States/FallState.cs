@@ -14,6 +14,7 @@ namespace KadenZombie8.BIMOS.Rig.Movement
         {
             Jumping.SetFeetMassMultiplier(0.5f);
             _maxCrouch = (Crouching.StandingLegHeight - Crouching.CrawlingLegHeight) / 3f;
+            Jumping.OnAnticipate += AnticipateJump;
         }
 
         protected override void Update()
@@ -30,6 +31,16 @@ namespace KadenZombie8.BIMOS.Rig.Movement
             Crouching.TargetLegHeight = Mathf.Clamp(newLegHeight, _maxCrouch, Crouching.StandingLegHeight);
         }
 
-        protected override void Exit() => Jumping.SetFeetMassMultiplier(1f);
+        private void AnticipateJump()
+        {
+            StateMachine.ChangeState<CompressState>();
+            Crouching.TargetLegHeight += Jumping.AnticipationHeight;
+        }
+
+        protected override void Exit()
+        {
+            Jumping.SetFeetMassMultiplier(1f);
+            Jumping.OnAnticipate -= AnticipateJump;
+        }
     }
 }

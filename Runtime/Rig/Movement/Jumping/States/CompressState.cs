@@ -21,10 +21,7 @@ namespace KadenZombie8.BIMOS.Rig.Movement
 
             Jumping.OnJump += BufferJump;
 
-            if (!Jumping.LocomotionSphere.IsGrounded)
-                return;
-
-            Jumping.SetFeetMassMultiplier(2f);
+            Jumping.SetFeetMassMultiplier(Jumping.LocomotionSphere.IsGrounded ? 2f : 0.5f);
         }
 
         protected override void Update()
