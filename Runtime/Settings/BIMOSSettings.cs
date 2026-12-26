@@ -34,6 +34,8 @@ namespace KadenZombie8.BIMOS.Settings
         // Video
         public Setting<float> FlatscreenFieldOfView = new("Video_FieldOfView", 60f);
         public Setting<int> Quality = new("Video_Quality", QualitySettings.count / 2);
+        public Setting<int> PCRefreshRate = new("PC_RefreshRate", 0);
+        public Setting<int> VRRefreshRate = new("VR_RefreshRate", 0);
 
         // Spectator
         public Setting<int> SpectatorOutput = new("Spectator_Output", 0);

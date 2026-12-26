@@ -4,8 +4,11 @@ namespace KadenZombie8.BIMOS
 {
     public class PhysicsSmoothing : MonoBehaviour
     {
+        [HideInInspector]
+        public int RefreshRate = 240;
+
         private float FrameTime
-            => 1f / (float)Screen.currentResolution.refreshRateRatio.value;
+            => 1f / RefreshRate;
 
         [SerializeField]
         private float _correctionStrength = 0.1f;
@@ -15,16 +18,7 @@ namespace KadenZombie8.BIMOS
 
         private float _lastRenderTime;
 
-        private void Awake()
-        {
-            QualitySettings.vSyncCount = 0;
-            Application.targetFrameRate = (int)Screen.currentResolution.refreshRateRatio.value;
-        }
-
-        private void Update()
-        {
-            _lastRenderTime = Time.time;
-        }
+        private void Update() => _lastRenderTime = Time.time;
 
         private void FixedUpdate()
         {
