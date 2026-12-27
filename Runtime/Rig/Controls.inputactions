@@ -757,6 +757,17 @@
                     "action": "ToggleMenu",
                     "isComposite": false,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "baea774e-fed2-4b18-aee7-f33cdeaebafa",
+                    "path": "<Keyboard>/escape",
+                    "interactions": "Hold",
+                    "processors": "",
+                    "groups": ";Keyboard & Mouse",
+                    "action": "ToggleMenu",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 }
             ]
         },
@@ -1467,7 +1478,7 @@
                     "name": "",
                     "id": "a636931f-55a8-4447-96d7-18e2d5cf0b3f",
                     "path": "<Keyboard>/escape",
-                    "interactions": "",
+                    "interactions": "Tap",
                     "processors": "",
                     "groups": ";Keyboard & Mouse",
                     "action": "ToggleFlatMenu",
