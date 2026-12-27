@@ -1,3 +1,4 @@
+using KadenZombie8.BIMOS.Rig;
 using UnityEngine;
 
 namespace KadenZombie8.BIMOS
@@ -7,8 +8,12 @@ namespace KadenZombie8.BIMOS
         [SerializeField]
         private Transform _start, _end, _render, _physics;
 
-        [SerializeField]
         private PhysicsSmoothing _smoothing;
+
+        private void Awake()
+        {
+            _smoothing = BIMOSUtils.LocalRig.GetComponent<PhysicsSmoothing>();
+        }
 
         private void LateUpdate()
         {
