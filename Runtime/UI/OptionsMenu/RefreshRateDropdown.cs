@@ -6,7 +6,7 @@ namespace KadenZombie8.BIMOS
 {
     [DefaultExecutionOrder(-1)]
     [RequireComponent(typeof(TMP_Dropdown))]
-    public class RefreshRateDropdown : MonoBehaviour
+    public class PCRefreshRateDropdown : MonoBehaviour
     {
         private readonly int[] _refreshRates = {60, 120, 144, 160, 165, 180, 200, 240};
         private TMP_Dropdown _dropdown;

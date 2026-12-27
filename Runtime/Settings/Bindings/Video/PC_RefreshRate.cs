@@ -1,18 +1,26 @@
+using KadenZombie8.BIMOS.Rig;
 using UnityEngine;
 
 namespace KadenZombie8.BIMOS.Settings.Bindings
 {
     public class PC_RefreshRate : SettingBinding<int>
     {
-        [SerializeField]
         private PhysicsSmoothing _smoothing;
 
         private readonly int[] _refreshRates = {60, 120, 144, 160, 165, 180, 200, 240};
 
+        private void Start()
+        {
+            _smoothing = BIMOSUtils.LocalRig.PhysicsRig.GetComponent<PhysicsSmoothing>();
+            SettingUpdated(Setting.Value);
+        }
+
         protected override void SettingUpdated(int value)
         {
             var refreshRate = UpdateRefreshRate(value);
-            _smoothing.RefreshRate = refreshRate;
+
+            if (_smoothing)
+                _smoothing.RefreshRate = refreshRate;
         }
 
         private int UpdateRefreshRate(int value)

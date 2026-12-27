@@ -4074,6 +4074,7 @@ GameObject:
   - component: {fileID: 5015156576096934076}
   - component: {fileID: 875384604267470677}
   - component: {fileID: 2259126866414753448}
+  - component: {fileID: 3908431741409044945}
   m_Layer: 0
   m_Name: Physics
   m_TagString: Player
@@ -4351,6 +4352,21 @@ MonoBehaviour:
   _airAcceleration: 3
   _moveAction: {fileID: 2329931572188812770, guid: 0cd47f68cb724f8478ed745999f9d67a, type: 3}
   _mainCameraTransform: {fileID: 7935699982236817345}
+--- !u!114 &3908431741409044945
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3045650548132499840}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d4111c97b25eba42836eb68fd44a15c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: kadenzombie8.bimos::KadenZombie8.BIMOS.PhysicsSmoothing
+  RefreshRate: 0
+  _correctionStrength: 0.1
+  _maxCorrection: 0.05
 --- !u!1 &3072337848068642339
 GameObject:
   m_ObjectHideFlags: 0
@@ -4394,7 +4410,6 @@ GameObject:
   - component: {fileID: 6671873013947755651}
   - component: {fileID: 7962625414823606531}
   - component: {fileID: 4876986460583416184}
-  - component: {fileID: 6840242927094628598}
   m_Layer: 0
   m_Name: '[BIMOS] Player Rig'
   m_TagString: Player
@@ -4466,21 +4481,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: kadenzombie8.bimos::KadenZombie8.BIMOS.Editor.PlayerModelChanger
   _modelPrefab: {fileID: 919132149155446097, guid: 535200017fa23a046bc700958cf4bc08, type: 3}
   _palmOffset: {fileID: 1114598584352695230}
---- !u!114 &6840242927094628598
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3169780607551956412}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4d4111c97b25eba42836eb68fd44a15c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: kadenzombie8.bimos::KadenZombie8.BIMOS.PhysicsSmoothing
-  RefreshRate: 0
-  _correctionStrength: 0.1
-  _maxCorrection: 0.05
 --- !u!1 &3186892735745995948
 GameObject:
   m_ObjectHideFlags: 0
@@ -9841,7 +9841,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: kadenzombie8.bimos::KadenZombie8.BIMOS.Settings.Bindings.PC_RefreshRate
   _key: PC_RefreshRate
-  _smoothing: {fileID: 6840242927094628598}
 --- !u!1 &5290356677020519040
 GameObject:
   m_ObjectHideFlags: 0

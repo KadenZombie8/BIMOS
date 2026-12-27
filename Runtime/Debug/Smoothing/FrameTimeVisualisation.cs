@@ -12,7 +12,7 @@ namespace KadenZombie8.BIMOS
 
         private void Awake()
         {
-            _smoothing = BIMOSUtils.LocalRig.GetComponent<PhysicsSmoothing>();
+            _smoothing = BIMOSUtils.LocalRig.PhysicsRig.GetComponent<PhysicsSmoothing>();
         }
 
         private void LateUpdate()
