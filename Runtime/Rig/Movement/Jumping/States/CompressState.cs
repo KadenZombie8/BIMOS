@@ -41,6 +41,9 @@ namespace KadenZombie8.BIMOS.Rig.Movement
             if (Crouching.MinLegHeight < Crouching.CrawlingLegHeight)
                 Crouching.MinLegHeight = Crouching.CrawlingLegHeight;
 
+            if (Jumping.LocomotionSphere.IsGrounded)
+                Jumping.SetFeetMassMultiplier(2f);
+
             if (_jumpBuffer && _compressTime > _bufferTime)
             {
                 if (Jumping.LocomotionSphere.IsGrounded)

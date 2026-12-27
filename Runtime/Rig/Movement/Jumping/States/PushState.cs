@@ -44,6 +44,8 @@ namespace KadenZombie8.BIMOS.Rig.Movement
                 = riseJointDrive;
 
             Jumping.SetFeetMassMultiplier(2f);
+
+            Jumping.OnAnticipate += AnticipateJump;
         }
 
         protected override void Update()
@@ -75,6 +77,10 @@ namespace KadenZombie8.BIMOS.Rig.Movement
             StateMachine.Jumping.PhysicsRig.Rigidbodies.Head.linearVelocity = jumpVelocity;
 
             Jumping.SetFeetMassMultiplier(1f);
+
+            Jumping.OnAnticipate -= AnticipateJump;
         }
+
+        private void AnticipateJump() => StateMachine.ChangeState<CompressState>();
     }
 }
