@@ -16,15 +16,18 @@ namespace KadenZombie8.BIMOS.Settings
         public Setting<float> VRTurnRate = new("VR_TurnRate", 4f);
         public Setting<int> VRGripType = new("VR_GripType", 0);
         public Setting<float> VRHaptics = new("VR_Haptics", 10f);
+        public Setting<int> VRJumpType = new("VR_JumpType", 0);
 
         // Mouse
         public Setting<float> MouseSensitivity = new("Mouse_Sensitivity", 5f);
         public Setting<int> MouseGripType = new("Mouse_GripType", 0);
+        public Setting<int> PCJumpType = new("PC_JumpType", 0);
 
         // Gamepad
         public Setting<float> GamepadSensitivity = new("Gamepad_Sensitivity", 5f);
         public Setting<int> GamepadGripType = new("Gamepad_GripType", 1);
         public Setting<float> GamepadHaptics = new("Gamepad_Haptics", 10f);
+        public Setting<int> GamepadJumpType = new("Gamepad_JumpType", 0);
 
         // Audio
         public Setting<float> AudioMixingGlobal = new("Audio_Mixing_Global", 8f);

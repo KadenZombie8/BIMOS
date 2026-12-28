@@ -10,15 +10,29 @@ namespace KadenZombie8.BIMOS.Rig.Movement
         private float _pushTime;
         private float _targetVelocity;
         private float _timeToRise;
+        private bool _startedGrounded;
+        private bool _applyJump;
 
         protected override void Enter()
         {
             _pushTime = 0f;
+            _targetVelocity = 0f;
+            _timeToRise = 0f;
+            _startedGrounded = Jumping.LocomotionSphere.IsGrounded;
+            _applyJump = false;
+
+            // Don't allow jumping midair
+            if (!_startedGrounded)
+                return;
 
             // Calculate target jump height
             var minAnticipationHeight = Crouching.CrouchingLegHeight - Jumping.AnticipationHeight;
             var maxAnticipationHeight = Crouching.StandingLegHeight - Jumping.AnticipationHeight;
             var legHeight = Jumping.PhysicsRig.Rigidbodies.Pelvis.position.y - Jumping.PhysicsRig.Rigidbodies.LocomotionSphere.position.y;
+
+            if (Jumping.JumpOn == Jumping.JumpType.Pressed)
+                legHeight -= Jumping.AnticipationHeight;
+
             var crouchingAmount = 1f - (legHeight - minAnticipationHeight) / (maxAnticipationHeight - minAnticipationHeight);
             var jumpHeight = Jumping.JumpHeightCurve.Evaluate(crouchingAmount);
 
@@ -26,13 +40,10 @@ namespace KadenZombie8.BIMOS.Rig.Movement
             var difference = Crouching.StandingLegHeight - Crouching.TargetLegHeight;
             Crouching.TargetLegHeight = Crouching.StandingLegHeight;
 
-            // Don't allow jumping midair
-            if (!Jumping.LocomotionSphere.IsGrounded)
-                return;
-
             // Calculate required velocity to reach target jump height
             _targetVelocity = Mathf.Sqrt(2f * -Physics.gravity.y * jumpHeight);
             Jumping.PhysicsRig.Joints.Pelvis.targetVelocity = Vector3.up * _targetVelocity;
+
             _timeToRise = difference / _targetVelocity;
 
             // Set position spring to 0 so only controlled by target velocity
@@ -44,17 +55,24 @@ namespace KadenZombie8.BIMOS.Rig.Movement
                 = riseJointDrive;
 
             Jumping.SetFeetMassMultiplier(2f);
-
-            Jumping.OnAnticipate += AnticipateJump;
         }
 
         protected override void Update()
         {
             // Wait for player to stand up before jumping
-            if (_pushTime > _timeToRise || !Jumping.LocomotionSphere.IsGrounded)
-                StateMachine.ChangeState<RiseState>();
+            if (!_startedGrounded)
+            {
+                StateMachine.ChangeState<StandState>();
+                return;
+            }
 
             _pushTime += Time.deltaTime;
+
+            if (_pushTime >= _timeToRise)
+            {
+                _applyJump = true;
+                StateMachine.ChangeState<RiseState>();
+            }
         }
 
         protected override void Exit()
@@ -67,20 +85,20 @@ namespace KadenZombie8.BIMOS.Rig.Movement
                 = Jumping.PhysicsRig.Joints.Pelvis.zDrive
                 = Jumping.PhysicsRig.JointDrives.Pelvis;
 
+            Jumping.SetFeetMassMultiplier(1f);
+            
+            if (!_applyJump) return;
+
             // Add jump velocity
             var jumpVelocity = Jumping.PhysicsRig.Rigidbodies.LocomotionSphere.linearVelocity;
             jumpVelocity.y += _targetVelocity;
+            
+            Debug.Log("Going up!");
 
             StateMachine.Jumping.PhysicsRig.Rigidbodies.LocomotionSphere.linearVelocity = jumpVelocity;
             StateMachine.Jumping.PhysicsRig.Rigidbodies.Knee.linearVelocity = jumpVelocity;
             StateMachine.Jumping.PhysicsRig.Rigidbodies.Pelvis.linearVelocity = jumpVelocity;
             StateMachine.Jumping.PhysicsRig.Rigidbodies.Head.linearVelocity = jumpVelocity;
-
-            Jumping.SetFeetMassMultiplier(1f);
-
-            Jumping.OnAnticipate -= AnticipateJump;
         }
-
-        private void AnticipateJump() => StateMachine.ChangeState<CompressState>();
     }
 }

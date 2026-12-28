@@ -9,6 +9,12 @@ namespace KadenZombie8.BIMOS.Rig.Movement
 
         protected override void Exit() => Jumping.OnAnticipate -= AnticipateJump;
 
-        private void AnticipateJump() => StateMachine.ChangeState<CompressState>();
+        private void AnticipateJump()
+        {
+            if (Jumping.JumpOn == Jumping.JumpType.Released)
+                StateMachine.ChangeState<CompressState>();
+            else if (Jumping.LocomotionSphere.IsGrounded)
+                StateMachine.ChangeState<PushState>();
+        }
     }
 }

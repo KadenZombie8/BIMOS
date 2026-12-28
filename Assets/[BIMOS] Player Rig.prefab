@@ -4317,6 +4317,7 @@ MonoBehaviour:
   PhysicsRig: {fileID: 1361669725724948971}
   Crouching: {fileID: 6258398633430799671}
   StateMachine: {fileID: 875384604267470677}
+  JumpOnReleased: 1
 --- !u!114 &875384604267470677
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6884,6 +6885,7 @@ GameObject:
   - component: {fileID: 5584013212412564498}
   - component: {fileID: 1173695608464169776}
   - component: {fileID: 7550171991896860599}
+  - component: {fileID: 1751381803267820886}
   m_Layer: 5
   m_Name: VR_Bindings
   m_TagString: Untagged
@@ -6990,6 +6992,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: kadenzombie8.bimos::KadenZombie8.BIMOS.Settings.Bindings.VR_RealHeight
   _key: VR_RealHeight
   _controllerRig: {fileID: 7251668691989030867}
+--- !u!114 &1751381803267820886
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3844847181516455510}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e179908abe6f8c47a9f8c10184b597d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: kadenzombie8.bimos::KadenZombie8.BIMOS.Settings.Bindings.VR_JumpType
+  _key: VR_JumpType
+  _jumping: {fileID: 5015156576096934076}
 --- !u!1 &3861145025242945363
 GameObject:
   m_ObjectHideFlags: 0
@@ -9718,6 +9734,8 @@ GameObject:
   - component: {fileID: 7562868264468085269}
   - component: {fileID: 3135841330504966561}
   - component: {fileID: 5618917707865629525}
+  - component: {fileID: 1720048751419376236}
+  - component: {fileID: 1841068641486019654}
   m_Layer: 5
   m_Name: Flatscreen_Bindings
   m_TagString: Untagged
@@ -9841,6 +9859,34 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: kadenzombie8.bimos::KadenZombie8.BIMOS.Settings.Bindings.PC_RefreshRate
   _key: PC_RefreshRate
+--- !u!114 &1720048751419376236
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5282995369280217170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04bc1949bcd3e0342ab0158bc675e081, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: kadenzombie8.bimos::KadenZombie8.BIMOS.Settings.Bindings.PC_JumpType
+  _key: PC_JumpType
+  _jumping: {fileID: 5015156576096934076}
+--- !u!114 &1841068641486019654
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5282995369280217170}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68814b5146d0aa64d8d464089b5d3796, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: kadenzombie8.bimos::KadenZombie8.BIMOS.Settings.Bindings.Gamepad_JumpType
+  _key: Gamepad_JumpType
+  _jumping: {fileID: 5015156576096934076}
 --- !u!1 &5290356677020519040
 GameObject:
   m_ObjectHideFlags: 0
@@ -11642,7 +11688,6 @@ GameObject:
   - component: {fileID: 6471076460345400253}
   - component: {fileID: 5649348756755343062}
   - component: {fileID: 1025597877956472309}
-  - component: {fileID: 845384608692154153}
   - component: {fileID: 5602540935969928316}
   - component: {fileID: 8319602235108118684}
   - component: {fileID: 5944808176336208765}
@@ -11715,37 +11760,6 @@ MonoBehaviour:
   m_FirstSelected: {fileID: 0}
   m_sendNavigationEvents: 1
   m_DragThreshold: 40
---- !u!114 &845384608692154153
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6287488616967587312}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 01614664b831546d2ae94a42149d80ac, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.UI.InputSystemUIInputModule
-  m_SendPointerHoverToParent: 1
-  m_MoveRepeatDelay: 0.5
-  m_MoveRepeatRate: 0.1
-  m_XRTrackingOrigin: {fileID: 0}
-  m_ActionsAsset: {fileID: -944628639613478452, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_PointAction: {fileID: -1654692200621890270, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_MoveAction: {fileID: -8784545083839296357, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_SubmitAction: {fileID: 392368643174621059, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_CancelAction: {fileID: 7727032971491509709, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_LeftClickAction: {fileID: 3001919216989983466, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_MiddleClickAction: {fileID: -2185481485913320682, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_RightClickAction: {fileID: -4090225696740746782, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_ScrollWheelAction: {fileID: 6240969308177333660, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_TrackedDevicePositionAction: {fileID: 6564999863303420839, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_TrackedDeviceOrientationAction: {fileID: 7970375526676320489, guid: ca9f5fa95ffab41fb9a615ab714db018, type: 3}
-  m_DeselectOnBackgroundClick: 1
-  m_PointerBehavior: 0
-  m_CursorLockBehavior: 0
-  m_ScrollDeltaPerTick: 6
 --- !u!114 &5602540935969928316
 MonoBehaviour:
   m_ObjectHideFlags: 0

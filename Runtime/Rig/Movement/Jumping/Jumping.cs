@@ -39,6 +39,13 @@ namespace KadenZombie8.BIMOS.Rig.Movement
         private float _defaultFeetMass;
         private float _defaultPelvisMass;
 
+        public enum JumpType
+        {
+            Released,
+            Pressed
+        }
+        public JumpType JumpOn = JumpType.Released;
+
         public void SetFeetMassMultiplier(float multiplier)
         {
             _feetRigidbody.mass = _defaultFeetMass * multiplier;
@@ -53,7 +60,8 @@ namespace KadenZombie8.BIMOS.Rig.Movement
 
         private void Jump(CallbackContext callbackContext)
         {
-            OnJump?.Invoke();
+            if (JumpOn == JumpType.Released)
+                OnJump?.Invoke();
         }
 
         private void OnEnable()

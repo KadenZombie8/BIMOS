@@ -33,6 +33,8 @@ namespace KadenZombie8.BIMOS.Rig.Movement
 
         private void AnticipateJump()
         {
+            if (Jumping.JumpOn == Jumping.JumpType.Pressed) return;
+            
             StateMachine.ChangeState<CompressState>();
             Crouching.TargetLegHeight += Jumping.AnticipationHeight;
         }
