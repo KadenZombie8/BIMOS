@@ -10,13 +10,14 @@ using UnityEngine.XR.Management;
 using UnityEngine.XR.OpenXR;
 using UnityEngine.XR.OpenXR.Features.MetaQuestSupport;
 using UnityEngine.XR.OpenXR.Features.Interactions;
+using Unity.Scripting.LifecycleManagement;
 
 namespace KadenZombie8.BIMOS.Editor
 {
     /// <summary>
     /// Throws errors with fix buttons if project is configured incorrectly for BIMOS
     /// </summary>
-    public static class ProjectValidation
+    public static partial class ProjectValidation
     {
         private const string _category = "BIMOS";
         const string _projectValidationSettingsPath = "Project/XR Plug-in Management/Project Validation";
@@ -55,6 +56,7 @@ namespace KadenZombie8.BIMOS.Editor
             XRPackageMetadataStore.AssignLoader(manager, _openXRLoaderTypeName, targetGroup);
         }
 
+        [AutoStaticsCleanup]
         private static readonly List<BuildValidationRule> _buildValidationRules = new()
         {
             new()

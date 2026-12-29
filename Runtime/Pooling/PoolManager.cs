@@ -1,11 +1,13 @@
 using System.Collections.Generic;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 namespace KadenZombie8.Pooling
 {
     [DefaultExecutionOrder(-1)]
-    public class PoolManager : MonoBehaviour
+    public partial class PoolManager : MonoBehaviour
     {
+        [AutoStaticsCleanup]
         public static PoolManager Instance { get; private set; }
 
         private readonly Dictionary<string, ObjectPool> _objectPools = new();

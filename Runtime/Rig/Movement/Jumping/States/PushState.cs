@@ -35,6 +35,8 @@ namespace KadenZombie8.BIMOS.Rig.Movement
 
             var crouchingAmount = 1f - (legHeight - minAnticipationHeight) / (maxAnticipationHeight - minAnticipationHeight);
             var jumpHeight = Jumping.JumpHeightCurve.Evaluate(crouchingAmount);
+            
+            Debug.Log(jumpHeight);
 
             // Return to full standing height
             var difference = Crouching.StandingLegHeight - Crouching.TargetLegHeight;
@@ -44,7 +46,11 @@ namespace KadenZombie8.BIMOS.Rig.Movement
             _targetVelocity = Mathf.Sqrt(2f * -Physics.gravity.y * jumpHeight);
             Jumping.PhysicsRig.Joints.Pelvis.targetVelocity = Vector3.up * _targetVelocity;
 
-            _timeToRise = difference / _targetVelocity;
+            var pelvisVelocity = Jumping.PhysicsRig.Rigidbodies.Pelvis.linearVelocity;
+            var feetVelocity = Jumping.PhysicsRig.Rigidbodies.LocomotionSphere.linearVelocity;
+            var relativeVelocity = pelvisVelocity.y - feetVelocity.y;
+
+            _timeToRise = difference / (_targetVelocity - relativeVelocity);
 
             // Set position spring to 0 so only controlled by target velocity
             var riseJointDrive = Jumping.PhysicsRig.JointDrives.Pelvis;
@@ -92,8 +98,6 @@ namespace KadenZombie8.BIMOS.Rig.Movement
             // Add jump velocity
             var jumpVelocity = Jumping.PhysicsRig.Rigidbodies.LocomotionSphere.linearVelocity;
             jumpVelocity.y += _targetVelocity;
-            
-            Debug.Log("Going up!");
 
             StateMachine.Jumping.PhysicsRig.Rigidbodies.LocomotionSphere.linearVelocity = jumpVelocity;
             StateMachine.Jumping.PhysicsRig.Rigidbodies.Knee.linearVelocity = jumpVelocity;

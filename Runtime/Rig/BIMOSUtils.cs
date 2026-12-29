@@ -1,17 +1,20 @@
 using KadenZombie8.BIMOS.Settings;
+using Unity.Scripting.LifecycleManagement;
 
 namespace KadenZombie8.BIMOS.Rig
 {
-    public static class BIMOSUtils
+    public static partial class BIMOSUtils
     {
         /// <summary>
         /// The local player's rig.
         /// </summary>
+        [AutoStaticsCleanup]
         public static BIMOSRig LocalRig { get; private set; }
 
         /// <summary>
         /// The local player's rig settings.
         /// </summary>
+        [AutoStaticsCleanup]
         public static BIMOSSettings Settings { get; private set; }
 
         /// <summary>

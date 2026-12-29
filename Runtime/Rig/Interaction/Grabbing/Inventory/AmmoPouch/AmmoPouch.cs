@@ -1,12 +1,14 @@
 using System.Collections.Generic;
 using KadenZombie8.BIMOS.Rig.Grips;
 using KadenZombie8.BIMOS.Sockets;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 namespace KadenZombie8.BIMOS.Rig
 {
-    public class AmmoPouch : ItemSlot
+    public partial class AmmoPouch : ItemSlot
     {
+        [AutoStaticsCleanup]
         public static AmmoPouch Instance;
 
         public GameObject AmmoPrefab { get; private set; }

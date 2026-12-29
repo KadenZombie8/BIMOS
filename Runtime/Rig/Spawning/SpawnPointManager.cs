@@ -1,4 +1,5 @@
 using System;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 namespace KadenZombie8.BIMOS.Rig.Spawning
@@ -6,8 +7,9 @@ namespace KadenZombie8.BIMOS.Rig.Spawning
     /// <summary>
     /// Manages the current spawn point and respawning the player
     /// </summary>
-    public class SpawnPointManager : MonoBehaviour
+    public partial class SpawnPointManager : MonoBehaviour
     {
+        [AutoStaticsCleanup]
         public static SpawnPointManager Instance { get; private set; }
 
         public event Action OnRespawn;
