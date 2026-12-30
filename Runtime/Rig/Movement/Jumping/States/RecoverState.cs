@@ -4,6 +4,12 @@ namespace KadenZombie8.BIMOS.Rig.Movement
 {
     public class RecoverState : StandState
     {
+        protected override void Enter()
+        {
+            base.Enter();
+            Crouching.TargetLegHeight = Crouching.RealLegHeight;
+        }
+
         protected override void Update()
         {
             var fullHeight = Crouching.StandingLegHeight - Crouching.CrouchingLegHeight;

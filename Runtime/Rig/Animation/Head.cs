@@ -11,8 +11,8 @@ namespace KadenZombie8.BIMOS.Rig.Animation
         [SerializeField]
         private Transform _headCameraOffset;
 
-        [SerializeField]
-        private float _lookSpeed = 5f;
+        // [SerializeField]
+        // private float _lookSpeed = 5f;
 
         private void Update() => UpdateCharacter();
 

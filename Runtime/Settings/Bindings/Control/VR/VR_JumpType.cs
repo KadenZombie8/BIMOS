@@ -10,7 +10,7 @@ namespace KadenZombie8.BIMOS.Settings.Bindings
 
         protected override void SettingUpdated(int value)
         {
-            _jumping.JumpOn = value == 0
+            _jumping.VRJumpType = value == 0
             ? Jumping.JumpType.Released
             : Jumping.JumpType.Pressed;
         }

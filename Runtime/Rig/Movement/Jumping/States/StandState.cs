@@ -11,7 +11,7 @@ namespace KadenZombie8.BIMOS.Rig.Movement
 
         private void AnticipateJump()
         {
-            if (Jumping.JumpOn == Jumping.JumpType.Released)
+            if (Jumping.CurrentJumpType == Jumping.JumpType.Released)
                 StateMachine.ChangeState<CompressState>();
             else if (Jumping.LocomotionSphere.IsGrounded)
                 StateMachine.ChangeState<PushState>();

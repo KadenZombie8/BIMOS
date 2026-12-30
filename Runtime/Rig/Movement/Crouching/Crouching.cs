@@ -1,3 +1,4 @@
+using System.Security;
 using UnityEngine;
 
 namespace KadenZombie8.BIMOS.Rig.Movement
@@ -9,6 +10,7 @@ namespace KadenZombie8.BIMOS.Rig.Movement
     public class Crouching : MonoBehaviour
     {
         public float TargetLegHeight;
+        public float RealLegHeight => _pelvis.position.y - _knee.position.y;
         public VirtualCrouching VirtualCrouching { get; private set; }
 
         [SerializeField]
@@ -22,6 +24,9 @@ namespace KadenZombie8.BIMOS.Rig.Movement
 
         [SerializeField]
         private ConfigurableJoint _legJoint;
+
+        [SerializeField]
+        private Rigidbody _pelvis;
 
         public float TiptoesLegHeightGain { get; private set; } = 0.2f;
         public float MaxStandingLegHeight => StandingLegHeight + TiptoesLegHeightGain;

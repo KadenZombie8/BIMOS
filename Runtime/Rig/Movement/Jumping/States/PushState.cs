@@ -8,7 +8,7 @@ namespace KadenZombie8.BIMOS.Rig.Movement
     public class PushState : JumpState
     {
         private float _pushTime;
-        private float _targetVelocity;
+        private float _targetSpeed;
         private float _timeToRise;
         private bool _startedGrounded;
         private bool _applyJump;
@@ -16,7 +16,7 @@ namespace KadenZombie8.BIMOS.Rig.Movement
         protected override void Enter()
         {
             _pushTime = 0f;
-            _targetVelocity = 0f;
+            _targetSpeed = 0f;
             _timeToRise = 0f;
             _startedGrounded = Jumping.LocomotionSphere.IsGrounded;
             _applyJump = false;
@@ -30,27 +30,25 @@ namespace KadenZombie8.BIMOS.Rig.Movement
             var maxAnticipationHeight = Crouching.StandingLegHeight - Jumping.AnticipationHeight;
             var legHeight = Jumping.PhysicsRig.Rigidbodies.Pelvis.position.y - Jumping.PhysicsRig.Rigidbodies.LocomotionSphere.position.y;
 
-            if (Jumping.JumpOn == Jumping.JumpType.Pressed)
+            if (Jumping.CurrentJumpType == Jumping.JumpType.Pressed)
                 legHeight -= Jumping.AnticipationHeight;
 
             var crouchingAmount = 1f - (legHeight - minAnticipationHeight) / (maxAnticipationHeight - minAnticipationHeight);
             var jumpHeight = Jumping.JumpHeightCurve.Evaluate(crouchingAmount);
-            
-            Debug.Log(jumpHeight);
 
             // Return to full standing height
             var difference = Crouching.StandingLegHeight - Crouching.TargetLegHeight;
             Crouching.TargetLegHeight = Crouching.StandingLegHeight;
 
             // Calculate required velocity to reach target jump height
-            _targetVelocity = Mathf.Sqrt(2f * -Physics.gravity.y * jumpHeight);
-            Jumping.PhysicsRig.Joints.Pelvis.targetVelocity = Vector3.up * _targetVelocity;
+            _targetSpeed = Mathf.Sqrt(2f * -Physics.gravity.y * jumpHeight);
+            Jumping.PhysicsRig.Joints.Pelvis.targetVelocity = Vector3.up * _targetSpeed;
 
             var pelvisVelocity = Jumping.PhysicsRig.Rigidbodies.Pelvis.linearVelocity;
             var feetVelocity = Jumping.PhysicsRig.Rigidbodies.LocomotionSphere.linearVelocity;
             var relativeVelocity = pelvisVelocity.y - feetVelocity.y;
 
-            _timeToRise = difference / (_targetVelocity - relativeVelocity);
+            _timeToRise = difference / (_targetSpeed - relativeVelocity);
 
             // Set position spring to 0 so only controlled by target velocity
             var riseJointDrive = Jumping.PhysicsRig.JointDrives.Pelvis;
@@ -61,6 +59,16 @@ namespace KadenZombie8.BIMOS.Rig.Movement
                 = riseJointDrive;
 
             Jumping.SetFeetMassMultiplier(2f);
+
+            var rigidbodies = StateMachine.Jumping.PhysicsRig.Rigidbodies;
+
+            AddJumpVelocity(rigidbodies.LeftArm.UpperArm, _targetSpeed);
+            AddJumpVelocity(rigidbodies.LeftArm.LowerArm, _targetSpeed);
+            AddJumpVelocity(rigidbodies.LeftArm.Hand, _targetSpeed);
+
+            AddJumpVelocity(rigidbodies.RightArm.UpperArm, _targetSpeed);
+            AddJumpVelocity(rigidbodies.RightArm.LowerArm, _targetSpeed);
+            AddJumpVelocity(rigidbodies.RightArm.Hand, _targetSpeed);
         }
 
         protected override void Update()
@@ -97,12 +105,23 @@ namespace KadenZombie8.BIMOS.Rig.Movement
 
             // Add jump velocity
             var jumpVelocity = Jumping.PhysicsRig.Rigidbodies.LocomotionSphere.linearVelocity;
-            jumpVelocity.y += _targetVelocity;
+            jumpVelocity.y += _targetSpeed;
 
-            StateMachine.Jumping.PhysicsRig.Rigidbodies.LocomotionSphere.linearVelocity = jumpVelocity;
-            StateMachine.Jumping.PhysicsRig.Rigidbodies.Knee.linearVelocity = jumpVelocity;
-            StateMachine.Jumping.PhysicsRig.Rigidbodies.Pelvis.linearVelocity = jumpVelocity;
-            StateMachine.Jumping.PhysicsRig.Rigidbodies.Head.linearVelocity = jumpVelocity;
+            var rigidbodies = StateMachine.Jumping.PhysicsRig.Rigidbodies;
+            SetJumpVelocity(rigidbodies.LocomotionSphere, jumpVelocity);
+            SetJumpVelocity(rigidbodies.Knee, jumpVelocity);
+            SetJumpVelocity(rigidbodies.Pelvis, jumpVelocity);
+            SetJumpVelocity(rigidbodies.Head, jumpVelocity);
+        }
+
+        private void SetJumpVelocity(Rigidbody rigidbody, Vector3 jumpVelocity)
+        {
+            rigidbody.linearVelocity = jumpVelocity;
+        }
+
+        private void AddJumpVelocity(Rigidbody rigidbody, float jumpSpeed)
+        {
+            rigidbody.linearVelocity += Vector3.up * jumpSpeed;
         }
     }
 }

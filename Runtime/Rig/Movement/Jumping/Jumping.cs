@@ -44,7 +44,12 @@ namespace KadenZombie8.BIMOS.Rig.Movement
             Released,
             Pressed
         }
-        public JumpType JumpOn = JumpType.Released;
+
+        public JumpType VRJumpType = JumpType.Released;
+        public JumpType PCJumpType = JumpType.Released;
+        public JumpType GamepadJumpType = JumpType.Released;
+
+        public JumpType CurrentJumpType;
 
         public void SetFeetMassMultiplier(float multiplier)
         {
@@ -55,13 +60,29 @@ namespace KadenZombie8.BIMOS.Rig.Movement
 
         private void AnticipateJump(CallbackContext callbackContext)
         {
+            UpdateCurrentJumpType(callbackContext);
+
             OnAnticipate?.Invoke();
         }
 
         private void Jump(CallbackContext callbackContext)
         {
-            if (JumpOn == JumpType.Released)
+            UpdateCurrentJumpType(callbackContext);
+            
+            if (CurrentJumpType == JumpType.Released)
                 OnJump?.Invoke();
+        }
+
+        private void UpdateCurrentJumpType(CallbackContext callbackContext)
+        {
+            var device = callbackContext.action.activeControl.device;
+
+            if (device is Keyboard)
+                CurrentJumpType = PCJumpType;
+            else if (device is Gamepad)
+                CurrentJumpType = GamepadJumpType;
+            else
+                CurrentJumpType = VRJumpType;
         }
 
         private void OnEnable()

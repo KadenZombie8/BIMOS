@@ -444,7 +444,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _character: {fileID: 6304793145192069567}
   _headCameraOffset: {fileID: 2083655086568588637}
-  _lookSpeed: 100
 --- !u!1 &654324478549119675
 GameObject:
   m_ObjectHideFlags: 0
@@ -4199,6 +4198,7 @@ MonoBehaviour:
   _headCameraOffset: {fileID: 2083655086568588637}
   _bodyCollider: {fileID: 457432215563285942}
   _legJoint: {fileID: 4187641605383468551}
+  _pelvis: {fileID: 3294666784809313299}
 --- !u!114 &9143494609847232379
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4317,7 +4317,10 @@ MonoBehaviour:
   PhysicsRig: {fileID: 1361669725724948971}
   Crouching: {fileID: 6258398633430799671}
   StateMachine: {fileID: 875384604267470677}
-  JumpOnReleased: 1
+  VRJumpType: 0
+  PCJumpType: 0
+  GamepadJumpType: 0
+  CurrentJumpType: 0
 --- !u!114 &875384604267470677
 MonoBehaviour:
   m_ObjectHideFlags: 0

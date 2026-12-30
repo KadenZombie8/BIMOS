@@ -13,6 +13,7 @@ namespace KadenZombie8.BIMOS.Rig.Movement
         private float _legRiseTime;
         private readonly float _legRiseSpeed = 8f;
         private bool _hasOverridenLift;
+        private float _initialHeight;
 
         protected override void Enter()
         {
@@ -21,6 +22,7 @@ namespace KadenZombie8.BIMOS.Rig.Movement
             _maxCrouch = (Crouching.StandingLegHeight - Crouching.CrawlingLegHeight) / 3f;
             _legRiseTime = 3f / _legRiseSpeed;
             _hasOverridenLift = false;
+            _initialHeight = Jumping.PhysicsRig.Rigidbodies.Pelvis.position.y;
             Jumping.OnAnticipate += AnticipateJump;
         }
 
@@ -28,13 +30,13 @@ namespace KadenZombie8.BIMOS.Rig.Movement
         {
             _airTime += Time.deltaTime;
 
-            if (Jumping.PhysicsRig.Rigidbodies.LocomotionSphere.linearVelocity.y < -0.1f && _airTime > _minAirTime
+            if (Jumping.PhysicsRig.Rigidbodies.Pelvis.linearVelocity.y < -0.1f && _airTime > _minAirTime
                 || _airTime > _legRiseTime)
             {
                 StateMachine.ChangeState<FallState>();
+                var currentHeight = Jumping.PhysicsRig.Rigidbodies.Pelvis.position.y;
+                var height = currentHeight - _initialHeight;
                 return;
-                //float height = Jumping.PhysicsRig.Rigidbodies.LocomotionSphere.position.y - StateMachine.Jumping.PhysicsRig.Colliders.LocomotionSphere.radius;
-                //Debug.LogError("Height reached: " + height);
             }
 
             if (_airTime > _legRiseTime / 2f && _hasOverridenLift)
@@ -58,7 +60,7 @@ namespace KadenZombie8.BIMOS.Rig.Movement
 
         private void AnticipateJump()
         {
-            if (Jumping.JumpOn == Jumping.JumpType.Pressed) return;
+            if (Jumping.CurrentJumpType == Jumping.JumpType.Pressed) return;
             
             StateMachine.ChangeState<CompressState>();
             Crouching.TargetLegHeight += Jumping.AnticipationHeight;
