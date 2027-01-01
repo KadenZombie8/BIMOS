@@ -18,6 +18,8 @@ namespace KadenZombie8.BIMOS
 
         private float _lastRenderTime;
 
+        private void Awake() => Time.maximumDeltaTime = 0.05f;
+
         private void Update() => _lastRenderTime = Time.time;
 
         private void FixedUpdate()
